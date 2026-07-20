@@ -25,9 +25,22 @@ The core stack is rendered as a stylized polar coordinate solar system observati
 ### 4. 📈 Interactive Experience Timeline
 * Sleek vertical timeline tracking BCA milestones, Codec Technologies MERN stack internship, MergeX LLP Software Development internship, freelance club launches, and GPA achievements.
 
-### 5. 📧 Copy-on-Click Email & Footer
-* Actionable copy-to-clipboard interaction on the email anchor which displays a confirmation message (`Email Copied! ✓`) and invokes the system mail client.
-* Sleek, high-contrast socials panel (GitHub & LinkedIn) positioned for maximum visibility.
+### 5. ✉️ Integrated Contact Deck (EmailJS)
+* Actionable copy-to-clipboard interaction on the email anchor which displays a confirmation message (`Email Copied! ✓`).
+* Fully interactive contact form integrated with **EmailJS** (`@emailjs/browser`) that sends messages directly from the UI.
+* Implements full form state handling (`idle`, `sending`, `success`, `error`) and visual user feedback.
+
+### 6. 🛸 Responsive Autohide Navigation Spy
+* Floating glass-morphic menu tracking current active viewport layout section.
+* Auto-hides on scrolling down to maximize screen estate, and smoothly slides back down `400ms` after scrolling stops.
+* Built-in safety prevents hiding whenever the mobile drawer menu is actively open.
+
+### 7. ✨ High-Fidelity Celestial Starfield
+* Dynamic interactive canvas particle loop drawing multi-colored stars (white, highlight red, cyan, diamond blue, warm gold).
+* Natural sinusoidal twinkling effect with randomized twinkle phases and speeds.
+* Magnetic gravity pull that dynamically shifts nearby stars towards the mouse cursor.
+* Interactive laser connection lines drawn between close stars and the mouse pointer.
+* Real-time shooting stars simulation with randomized angles, speed trails, and color gradient fades.
 
 ---
 
@@ -36,8 +49,9 @@ The core stack is rendered as a stylized polar coordinate solar system observati
 * **Core Framework**: React 19 (Declarative component rendering & hooks)
 * **Language**: TypeScript (Type safety & compiler checks)
 * **Build Server**: Vite (Fast HMR & asset management)
+* **Email Integration**: EmailJS (@emailjs/browser)
 * **3D WebGL Engine**: Three.js (Vector spaces, shader materials, particle systems)
-* **Animation Libraries**: GSAP (Target cursor tracking) & Framer Motion (AnimatePresence route morphing)
+* **Animation Libraries**: GSAP (Target cursor tracking) & Framer Motion (AnimatePresence layout morphing)
 * **Styling**: Tailwind CSS v4 (CSS-first variable configurations, fluid containers)
 * **Code Auditing**: Oxlint (High-speed linting)
 
@@ -54,25 +68,33 @@ This portfolio has been engineered to maintain a locked, fluid frame rate across
 
 ## ⚙️ Local Development
 
-### 1. Installation
+### 1. Environment Configuration
+Create a `.env` file in the root directory based on `.env.example`:
+```bash
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+### 2. Installation
 Install project dependencies:
 ```bash
 npm install
 ```
 
-### 2. Launch Dev Server
+### 3. Launch Dev Server
 Run the local Vite development instance:
 ```bash
 npm run dev
 ```
 
-### 3. Linting
+### 4. Linting
 Run Oxlint to check code quality:
 ```bash
 npm run lint
 ```
 
-### 4. Production Build
+### 5. Production Build
 Compile and bundle the project assets for hosting:
 ```bash
 npm run build
