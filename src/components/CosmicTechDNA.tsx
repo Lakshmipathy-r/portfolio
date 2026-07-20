@@ -266,7 +266,7 @@ export function CosmicTechDNA() {
 
   return (
     <section id="tech-dna" className="mb-20 px-4 md:px-8 max-w-[1200px] mx-auto py-12 text-center select-none">
-      <h2 className="font-sans text-[12px] font-semibold text-white/30 mb-8 tracking-[0.3em] uppercase">
+      <h2 className="font-sans text-[12px] font-semibold mb-8 tracking-[0.3em] uppercase" style={{ color: '#FA2616' }}>
         04 // TECH UNIVERSE
       </h2>
       

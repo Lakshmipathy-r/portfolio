@@ -58,7 +58,7 @@ export function CosmicJourney() {
 
   return (
     <section id="journey" className="mb-20 px-4 md:px-8 max-w-[1200px] mx-auto py-16">
-      <h2 className="font-share text-[12px] font-semibold text-white/30 mb-20 tracking-[0.3em] text-center uppercase">
+      <h2 className="font-share text-[12px] font-semibold mb-20 tracking-[0.3em] text-center uppercase" style={{ color: '#FA2616' }}>
         02 // THE JOURNEY
       </h2>
       
@@ -93,7 +93,7 @@ export function CosmicJourney() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="w-full md:w-5/12 text-left md:text-right pl-10 md:pl-0 md:pr-10"
             >
-              <span className="font-share text-[#00dfd8]/60 text-xs uppercase tracking-widest font-semibold">2023</span>
+              <span className="font-share text-xs uppercase tracking-widest font-semibold" style={{ color: '#FA2616' }}>2023</span>
               <h4 className="font-space text-2xl mt-1 text-white font-medium tracking-tight">BCA Journey</h4>
               <p className="text-white/50 font-body text-sm mt-2 leading-relaxed">
                 Began my BCA journey at Guru Nanak College.
@@ -115,7 +115,7 @@ export function CosmicJourney() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="w-full md:w-5/12 text-left pl-10"
             >
-              <span className="font-share text-[#00dfd8]/60 text-xs uppercase tracking-widest font-semibold">Learning & Building</span>
+              <span className="font-share text-xs uppercase tracking-widest font-semibold" style={{ color: '#FA2616' }}>Learning & Building</span>
               <h4 className="font-space text-2xl mt-1 text-white font-medium tracking-tight">Web Exploration</h4>
               <p className="text-white/50 font-body text-sm mt-2 leading-relaxed">
                 Explored web development through projects and continuous practice.
@@ -132,7 +132,7 @@ export function CosmicJourney() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="w-full md:w-5/12 text-left md:text-right pl-10 md:pl-0 md:pr-10"
             >
-              <span className="font-share text-[#00dfd8]/60 text-xs uppercase tracking-widest font-semibold">2025</span>
+              <span className="font-share text-xs uppercase tracking-widest font-semibold" style={{ color: '#FA2616' }}>2025</span>
               <h4 className="font-space text-2xl mt-1 text-white font-medium tracking-tight">MERN Internship</h4>
               <p className="text-white/50 font-body text-sm mt-2 leading-relaxed">
                 Completed a MERN Stack Internship at Codec Technologies.
@@ -154,7 +154,7 @@ export function CosmicJourney() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="w-full md:w-5/12 text-left pl-10"
             >
-              <span className="font-share text-[#00dfd8]/60 text-xs uppercase tracking-widest font-semibold">Freelance</span>
+              <span className="font-share text-xs uppercase tracking-widest font-semibold" style={{ color: '#FA2616' }}>Freelance</span>
               <h4 className="font-space text-2xl mt-1 text-white font-medium tracking-tight">Live Site Launch</h4>
               <p className="text-white/50 font-body text-sm mt-2 leading-relaxed">
                 Delivered a live website for a Rotaract Club cultural event.
@@ -171,7 +171,7 @@ export function CosmicJourney() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="w-full md:w-5/12 text-left md:text-right pl-10 md:pl-0 md:pr-10"
             >
-              <span className="font-share text-[#00dfd8]/60 text-xs uppercase tracking-widest font-semibold">2026</span>
+              <span className="font-share text-xs uppercase tracking-widest font-semibold" style={{ color: '#FA2616' }}>2026</span>
               <h4 className="font-space text-2xl mt-1 text-white font-medium tracking-tight">MergeX LLP</h4>
               <p className="text-white/50 font-body text-sm mt-2 leading-relaxed">
                 Joined MergeX LLP as a Software Development Intern.
@@ -193,7 +193,7 @@ export function CosmicJourney() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="w-full md:w-5/12 text-left pl-10"
             >
-              <span className="font-share text-[#00dfd8]/60 text-xs uppercase tracking-widest font-semibold">Achievement</span>
+              <span className="font-share text-xs uppercase tracking-widest font-semibold" style={{ color: '#FA2616' }}>Achievement</span>
               <h4 className="font-space text-2xl mt-1 text-white font-medium tracking-tight">Gold Medalist</h4>
               <p className="text-white/50 font-body text-sm mt-2 leading-relaxed">
                 Awarded a Gold Medal for maintaining a 9.11 CGPA.
@@ -210,7 +210,7 @@ export function CosmicJourney() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="w-full md:w-5/12 text-left md:text-right pl-10 md:pl-0 md:pr-10"
             >
-              <span className="font-share text-[#00dfd8]/60 text-xs uppercase tracking-widest font-semibold">Future</span>
+              <span className="font-share text-xs uppercase tracking-widest font-semibold" style={{ color: '#FA2616' }}>Future</span>
               <h4 className="font-space text-2xl mt-1 text-white font-medium tracking-tight">Building Software</h4>
               <p className="text-white/50 font-body text-sm mt-2 leading-relaxed">
                 Building impactful software while continuously learning and growing.

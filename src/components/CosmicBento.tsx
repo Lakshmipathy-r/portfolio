@@ -1,7 +1,7 @@
 export function CosmicBento() {
   return (
     <section id="identity" className="mb-20 px-4 md:px-8 max-w-[1200px] mx-auto pt-16">
-      <h2 className="font-body text-[12px] font-semibold text-white/30 mb-10 tracking-[0.3em] uppercase">
+      <h2 className="font-body text-[12px] font-semibold mb-10 tracking-[0.3em] uppercase" style={{ color: '#FA2616' }}>
         01 // IDENTITY
       </h2>
       

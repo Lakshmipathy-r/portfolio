@@ -141,7 +141,8 @@ export const Hero: React.FC<HeroProps> = ({ onSeeWorkClick, onContactClick }) =>
           A{" "}
           <span
             key={roleIndex}
-            className="font-display italic text-text-primary animate-role-fade-in inline-block min-w-[100px] text-left md:text-center px-1"
+            className="font-display italic animate-role-fade-in inline-block min-w-[100px] text-left md:text-center px-1"
+            style={{ color: '#FA2616' }}
           >
             {roles[roleIndex]}
           </span>{" "}

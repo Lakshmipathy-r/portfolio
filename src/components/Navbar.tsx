@@ -41,12 +41,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick }) => 
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center md:pl-24 lg:pl-48 pt-4 md:pt-6 px-4 pointer-events-none">
       {/* Dynamic expanding glass card container */}
       <motion.div
         layout
         transition={{ type: "spring", stiffness: 120, damping: 20 }}
-        className={`flex flex-col border border-white/10 bg-black/40 backdrop-blur-xl shadow-2xl shadow-black/40 transition-colors duration-300 ${
+        className={`pointer-events-auto flex flex-col border border-white/10 bg-black/40 backdrop-blur-xl shadow-2xl shadow-black/40 transition-colors duration-300 ${
           isScrolled ? "border-white/20 bg-black/60" : ""
         } ${
           isMobile 
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick }) => 
 
               {/* Desktop Say Hi */}
               <button
-                onClick={() => onNavClick("footer")}
+                onClick={() => onNavClick("contact")}
                 className="relative inline-flex items-center justify-center rounded-full text-xs sm:text-sm font-body font-medium py-2 px-4 text-text-primary cursor-pointer group"
               >
                 <span className="absolute inset-[-2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-[2px] z-[-1]" />
@@ -184,7 +184,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick }) => 
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: navLinks.length * 0.04 }}
                 onClick={() => {
-                  onNavClick("footer");
+                  onNavClick("contact");
                   setIsOpen(false);
                 }}
                 className="w-full relative inline-flex items-center justify-center rounded-full text-sm font-body font-semibold py-2.5 text-text-primary cursor-pointer group bg-white/5 border border-white/10 hover:bg-white/10 active:scale-95 transition-all"

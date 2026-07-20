@@ -9,6 +9,7 @@ import { CosmicPhilosophy } from "./components/CosmicPhilosophy";
 import { CosmicProjects } from "./components/CosmicProjects";
 import { CosmicTechDNA } from "./components/CosmicTechDNA";
 import { CosmicTraits } from "./components/CosmicTraits";
+import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { ParticlesBackground } from "./components/ParticlesBackground";
 import TargetCursor from "./components/TargetCursor";
@@ -114,7 +115,7 @@ function App() {
           <main>
             <Hero
               onSeeWorkClick={() => handleNavClick("projects")}
-              onContactClick={() => handleNavClick("footer")}
+              onContactClick={() => handleNavClick("contact")}
             />
             <CosmicBento />
             <CosmicJourney />
@@ -122,7 +123,7 @@ function App() {
             <CosmicProjects />
             <CosmicTechDNA />
             <CosmicTraits />
-            
+            <Contact />
           </main>
 
           {/* Footer */}
