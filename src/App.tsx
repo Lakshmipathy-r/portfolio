@@ -23,43 +23,46 @@ function App() {
     if (isLoading) return;
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight / 3; // Focus point at 1/3 viewport height
-
-      const sectionElements = [
+      const navSections = [
         { id: "hero", el: document.getElementById("hero") },
         { id: "identity", el: document.getElementById("identity") },
         { id: "journey", el: document.getElementById("journey") },
         { id: "projects", el: document.getElementById("projects") },
         { id: "tech-dna", el: document.getElementById("tech-dna") },
-        { id: "traits", el: document.getElementById("traits") },
-        { id: "footer", el: document.getElementById("footer") },
+        { id: "contact", el: document.getElementById("contact") },
       ];
 
-      // Find the section closest to the focus point
-      let currentSection = "hero";
-      for (const section of sectionElements) {
-        if (section.el) {
-          const top = section.el.offsetTop;
-          const height = section.el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            currentSection = section.id;
-            break;
+      // Calculate section visibility based on viewport overlap
+      const viewportHeight = window.innerHeight;
+      let maxVisibleSection = "hero";
+      let maxVisibleHeight = 0;
+
+      navSections.forEach(({ id, el }) => {
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          const visibleTop = Math.max(0, rect.top);
+          const visibleBottom = Math.min(viewportHeight, rect.bottom);
+          const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+
+          if (visibleHeight > maxVisibleHeight) {
+            maxVisibleHeight = visibleHeight;
+            maxVisibleSection = id;
           }
         }
+      });
+
+      // Special check for top of page (hero) and bottom of page (contact)
+      if (window.scrollY < 100) {
+        maxVisibleSection = "hero";
+      } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 150) {
+        maxVisibleSection = "contact";
       }
 
-      // Force footer active if scrolled to the absolute bottom of the document
-      const totalHeight = document.documentElement.scrollHeight;
-      const scrollBottom = window.innerHeight + window.scrollY;
-      if (scrollBottom >= totalHeight - 50) {
-        currentSection = "footer";
-      }
-
-      setActiveSection(currentSection);
+      setActiveSection(maxVisibleSection);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Run once initially
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // Initial check
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -70,8 +73,10 @@ function App() {
   const handleNavClick = (sectionId: string) => {
     const targetElement = document.getElementById(sectionId);
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-      // Fallback update
+      const yOffset = -80; // Offset for floating navbar header height
+      const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       setActiveSection(sectionId);
     }
   };

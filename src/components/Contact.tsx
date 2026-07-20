@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
 // ── EmailJS config (from .env) ───────────────────────────────
@@ -7,7 +7,9 @@ const EJS_TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
 const EJS_PUBLIC   = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  as string;
 
 // Initialise EmailJS once
-emailjs.init(EJS_PUBLIC);
+if (EJS_PUBLIC) {
+  emailjs.init(EJS_PUBLIC);
+}
 
 type FormState = "idle" | "sending" | "success" | "error";
 
@@ -15,7 +17,6 @@ export const Contact: React.FC = () => {
   const [copied, setCopied]       = useState(false);
   const [formState, setFormState] = useState<FormState>("idle");
   const [form, setForm]           = useState({ name: "", email: "", message: "" });
-  const formRef                   = useRef<HTMLFormElement>(null);
 
   // Copy email
   const handleCopyEmail = () => {
@@ -27,33 +28,33 @@ export const Contact: React.FC = () => {
   // Form submit via EmailJS
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
     setFormState("sending");
     try {
       await emailjs.send(
         EJS_SERVICE,
         EJS_TEMPLATE,
         {
-          from_name:  form.name,
-          from_email: form.email,
-          message:    form.message,
+          from_name:  form.name.trim(),
+          from_email: form.email.trim(),
+          message:    form.message.trim(),
           to_name:    "Lakshmipathy",
         },
         EJS_PUBLIC
       );
       setFormState("success");
       setForm({ name: "", email: "", message: "" });
-      setTimeout(() => setFormState("idle"), 4000);
+      setTimeout(() => setFormState("idle"), 5000);
     } catch (err) {
       console.error("[EmailJS error]", err);
       setFormState("error");
-      setTimeout(() => setFormState("idle"), 4000);
+      setTimeout(() => setFormState("idle"), 5000);
     }
   };
 
-  // Shared input class
+  // Shared input class with focus ring & custom cursor target
   const inputCls =
-    "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-body text-white placeholder:text-white/25 focus:outline-none focus:border-white/30 focus:bg-white/8 transition-all duration-200 resize-none";
+    "cursor-target w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-body text-white placeholder:text-white/25 focus:outline-none focus:border-white/30 focus:bg-white/10 focus:ring-1 focus:ring-white/20 transition-all duration-200 resize-none";
 
   return (
     <section id="contact" className="relative z-20 w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-16 pb-16">
@@ -97,7 +98,7 @@ export const Contact: React.FC = () => {
             </div>
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-white/30 text-sm">schedule</span>
-              <span className="font-body text-xs text-white/50">Responds within 24 hours</span>
+              <span className="font-body text-xs text-white/50">Responds ASAP !!</span>
             </div>
           </div>
 
@@ -133,7 +134,7 @@ export const Contact: React.FC = () => {
 
           <p className="font-body text-xs text-white/30 uppercase tracking-[0.25em] mb-6 font-semibold">Send a Message</p>
 
-          <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name + Email row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -174,11 +175,11 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Submit */}
-            <div className="flex items-center justify-between gap-4 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
               <button
                 type="submit"
                 disabled={formState === "sending"}
-                className="relative rounded-full text-sm font-body px-7 py-3 hover:scale-105 disabled:scale-100 transition-all duration-300 font-medium group/btn cursor-pointer overflow-hidden inline-flex items-center gap-2 disabled:opacity-60"
+                className="cursor-target relative rounded-full text-sm font-body px-7 py-3 hover:scale-105 disabled:scale-100 transition-all duration-300 font-medium group/btn overflow-hidden inline-flex items-center gap-2 disabled:opacity-60"
               >
                 <span className="absolute inset-0 accent-gradient opacity-0 group-hover/btn:opacity-100 disabled:opacity-0 transition-opacity duration-300 z-0" />
                 <span className="absolute inset-[1px] rounded-full bg-surface group-hover/btn:bg-bg transition-colors duration-300 z-10" />
@@ -224,7 +225,7 @@ export const Contact: React.FC = () => {
         {/* CARD 3 — Email copy */}
         <button
           onClick={handleCopyEmail}
-          className="glass-card col-span-12 sm:col-span-6 lg:col-span-4 p-6 rounded-[2rem] flex flex-col justify-between min-h-[130px] group cursor-pointer text-left relative overflow-hidden hover:border-white/20 transition-all duration-300"
+          className="cursor-target glass-card col-span-12 sm:col-span-6 lg:col-span-4 p-6 rounded-[2rem] flex flex-col justify-between min-h-[130px] group text-left relative overflow-hidden hover:border-white/20 transition-all duration-300"
         >
           <div className="flex items-center justify-between">
             <span className="material-symbols-outlined text-white/30 group-hover:text-white transition-colors text-xl">
@@ -261,7 +262,7 @@ export const Contact: React.FC = () => {
         <div className="glass-card col-span-6 sm:col-span-3 lg:col-span-6 p-6 rounded-[2rem] flex flex-col justify-center gap-3 min-h-[130px]">
           <p className="font-body text-[10px] text-white/30 uppercase tracking-[0.25em] font-semibold">Open to</p>
           <div className="flex flex-wrap gap-2">
-            {["Works", "Freelance", "Open Source", "Internships"].map((tag) => (
+            {["Full-Stack Dev", "Freelance", "Open Source", "Internships"].map((tag) => (
               <span key={tag}
                 className="px-3 py-1 rounded-full border border-white/8 bg-white/4 font-body text-[10px] text-white/50 hover:text-white hover:border-white/20 transition-all duration-200">
                 {tag}
@@ -274,3 +275,4 @@ export const Contact: React.FC = () => {
     </section>
   );
 };
+
