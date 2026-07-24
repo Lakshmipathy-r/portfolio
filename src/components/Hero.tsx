@@ -8,7 +8,13 @@ interface HeroProps {
   onContactClick: () => void;
 }
 
-const roles = ["Creative", "Fullstack", "Dev", "Coder"];
+const roles = [
+  "Explorer",
+  "Stargazer",
+  "Creator",
+  "Visionary",
+  "Trailblazer"
+];
 
 export const Hero: React.FC<HeroProps> = ({ onSeeWorkClick, onContactClick }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -122,7 +128,7 @@ export const Hero: React.FC<HeroProps> = ({ onSeeWorkClick, onContactClick }) =>
           className="blur-in block text-xs text-muted uppercase tracking-[0.35em] mb-6 font-semibold select-none"
           style={{ opacity: 0, filter: "blur(10px)", transform: "translateY(20px)" }}
         >
-          COLLECTION '26
+          Model'26
         </span>
 
         {/* Name Reveal */}
@@ -154,7 +160,7 @@ export const Hero: React.FC<HeroProps> = ({ onSeeWorkClick, onContactClick }) =>
           className="blur-in text-sm md:text-base text-muted/80 max-w-md mb-10 leading-relaxed font-body"
           style={{ opacity: 0, filter: "blur(10px)", transform: "translateY(20px)" }}
         >
-          Designing seamless digital interactions by focusing on the unique nuances which bring systems to life.
+          Somewhere between the stars and the source, innovation begins with exploring the limitless possibilities.
         </p>
 
         {/* CTA Buttons */}

@@ -98,7 +98,7 @@ export const Contact: React.FC = () => {
             </div>
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-white/30 text-sm">schedule</span>
-              <span className="font-body text-xs text-white/50">Responds ASAP !!</span>
+              <span className="font-body text-xs text-white/50">Responds within 24 hrs !!</span>
             </div>
           </div>
 
@@ -218,10 +218,6 @@ export const Contact: React.FC = () => {
           </form>
         </div>
 
-        {/* ══════════════════════════════════════
-            ROW 2 — Email copy · Status · "Open to" tags
-        ══════════════════════════════════════ */}
-
         {/* CARD 3 — Email copy */}
         <button
           onClick={handleCopyEmail}
@@ -254,7 +250,7 @@ export const Contact: React.FC = () => {
           </div>
           <div>
             <p className="font-body text-[10px] text-white/30 uppercase tracking-wider mb-1">Status</p>
-            <p className="font-body text-xs text-white/60 leading-relaxed">Available for new work</p>
+            <p className="font-body text-xs text-white/60 leading-relaxed">Available to work !!</p>
           </div>
         </div>
 

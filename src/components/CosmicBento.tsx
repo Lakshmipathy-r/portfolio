@@ -2,7 +2,7 @@ export function CosmicBento() {
   return (
     <section id="identity" className="mb-20 px-4 md:px-8 max-w-[1200px] mx-auto pt-16">
       <h2 className="font-body text-[12px] font-semibold mb-10 tracking-[0.3em] uppercase" style={{ color: '#FA2616' }}>
-        01 // IDENTITY
+        01 // Bout'Me
       </h2>
       
       <div className="grid grid-cols-12 gap-6">
@@ -188,22 +188,22 @@ export function CosmicBento() {
             </p>
             <div className="flex flex-wrap gap-2">
               <span className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-white/80 font-body font-light text-xs transition-colors">
-                New Tech
+                Riding 🏍️
               </span>
               <span className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-white/80 font-body font-light text-xs transition-colors">
-                Music
+                Music 🎶
               </span>
               <span className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-white/80 font-body font-light text-xs transition-colors">
-                Sightseeing
+                Sightseeing 🏖️
               </span>
               <span className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-white/80 font-body font-light text-xs transition-colors">
-                Movies & Series
+                Movies 🍿
               </span>
               <span className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-white/80 font-body font-light text-xs transition-colors">
-                UI/UX Inspiration
+                Series 📺
               </span>
               <span className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 text-white/80 font-body font-light text-xs transition-colors">
-                Strategy Games
+                Gaming 🎮
               </span>
             </div>
           </div>
